@@ -37,7 +37,7 @@
       # weekly by .github/workflows/update-dsh.yml.
       deepseekHarnessFor =
         let
-          version = "0.2.2-rc.5";
+          version = "0.3.0-rc.4";
           dshLock = ./vendor/dsh/package-lock.json;
         in
         pkgs.buildNpmPackage.override { nodejs = pkgs.nodejs_24; } (finalAttrs: {
@@ -53,14 +53,14 @@
 
           src = pkgs.fetchurl {
             url = "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-${finalAttrs.version}.tgz";
-            hash = "sha256-Z9paPEWPRs0njg7satDjpE6Z/RMIfG8RobNiJokApSw=";
+            hash = "sha256-tPsdRBoiSa0Pv9rb5Dli3JNh7JAYaSG5yOk9YVrOg4I=";
           };
 
           postPatch = ''
             cp ${dshLock} ./package-lock.json
           '';
 
-          npmDepsHash = "sha256-EW1Mx4J6TeeuXiuVNUhrHK9++4LkgdVD/ZRfA+hx2I0=";
+          npmDepsHash = "sha256-+hxxT/mGXfP42WOZCqad6zft6h+Gj7yofQ3nwk2zq9w=";
 
           # The published package ships prebuilt lib/ JS; there is nothing to
           # compile. Native addons (node-pty, koffi) are still built by
